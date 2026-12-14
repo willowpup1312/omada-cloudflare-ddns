@@ -35,7 +35,7 @@ function constructClientOptions(request: Request): ClientOptions {
 function constructDNSRecords(request: Request): AddressableRecord[] {
 	const url = new URL(request.url);
 	const params = url.searchParams;
-	let ip = (params.get('ip') || params.get('myip'))?.trim() || null;
+	let ip = request.headers.get('CF-Connecting-IP')?.trim() || (params.get('ip') || params.get('myip'))?.trim() || null;
 	const ip6 = params.get('ip6')?.trim() || null;
 	const hostname = params.get('hostname')?.trim() || null;
 
